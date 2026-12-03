@@ -1,16 +1,15 @@
 # pii-in-logs-review
 
-> Review C# logging code for personal data and secrets leaking into logs: interpolated values, whole-object logging, headers and exceptions. Never prints the matched value, only file, line and rule NuGet package `Trysac.PiiInLogsReview`, namespace `Trysac.PiiInLogsReview`, MIT
-> licensed, .NET >= 10, base class library only.
+> Static reviewer for C# logging code: finds personal data and secrets leaking into logs through interpolated values, whole-object logging, headers, request bodies and exceptions. Reports file, line and rule, never the matched value. NuGet package `Trysac.PiiInLogsReview`, namespace `Trysac.PiiInLogsReview`, MIT licensed, net10.0, base class library only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [README](README.md): problem, install, usage example, public API, exit codes
 - [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [Testing](docs/TESTING.md): how to run the tests and what they cover
+- [Security](docs/SECURITY.md): threat model, defended and not defended
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective, scope and effort record

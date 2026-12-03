@@ -1,0 +1,2 @@
+// inert sample, never executed
+_logger.LogDebug("Phone {Phone}", phone);

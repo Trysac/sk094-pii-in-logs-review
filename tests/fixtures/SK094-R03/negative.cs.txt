@@ -1,0 +1,3 @@
+// inert sample, never executed
+_logger.LogInformation("Agent {Agent}", request.Headers["User-Agent"]);
+_logger.LogInformation("cookie banner shown");

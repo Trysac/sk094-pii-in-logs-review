@@ -1,0 +1,2 @@
+// inert sample, never executed
+_logger.LogInformation("Auth {Header}", request.Headers["Authorization"]);

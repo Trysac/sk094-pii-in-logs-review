@@ -1,0 +1,2 @@
+// inert sample, never executed
+_logger.LogInformation("User {UserId}", userId);

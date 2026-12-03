@@ -1,0 +1,3 @@
+// inert sample, never executed
+_logger.LogInformation("Email sent {OpaqueId}", opaqueId);
+_logger.LogInformation("Done {Id}", GetMaskedEmail(email));
