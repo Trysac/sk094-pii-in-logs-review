@@ -58,3 +58,9 @@ Written by the factory from its own ledger.
 - Fix rounds: 3
 - Attempts: 1
 - State at writing: ready
+
+## Hand fix
+
+- Cause: the factory-owned `src/Library.csproj` is a class library and `cli/` was empty, so `pii-log-review scan <path>` had no console host and could not run.
+- Fix: new console project `cli/Cli.csproj` (assembly `pii-log-review`, not packable) referencing the library, with a one-line `cli/Program.cs` that calls `Cli.Run`; added it to `Library.sln` with its `packages.lock.json`. The library project is untouched. README now documents `dotnet run --project cli -- scan <path>`.
+- Time: about 20 minutes by hand (Claude subscription, no API spend).

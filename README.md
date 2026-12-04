@@ -8,7 +8,7 @@ Static reviewer for C# logging code. It finds personal data and secrets that lea
 dotnet add package Trysac.PiiInLogsReview
 ```
 
-The package targets net10.0 and has no dependencies outside the base class library. The `pii-log-review scan <path> [--format json|md]` logic is the public method `Cli.Run(args, stdout, stderr)`; a console host passes its arguments and returns the exit code. A lite skill that runs without building anything is in `skill/pii-in-logs-review/`.
+The package targets net10.0 and has no dependencies outside the base class library. The `pii-log-review scan <path> [--format json|md]` logic is the public method `Cli.Run(args, stdout, stderr)`; the `cli/` console host passes its arguments and returns the exit code. From a checkout, run `dotnet run --project cli -- scan <path> [--format json|md]`; `dotnet publish cli -c Release` produces the `pii-log-review` executable. A lite skill that runs without building anything is in `skill/pii-in-logs-review/`.
 
 ## Usage
 
