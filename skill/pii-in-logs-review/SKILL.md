@@ -1,6 +1,8 @@
 ---
 name: pii-in-logs-review
 description: "Review C# logging code for personal data and secrets leaking into logs: interpolated values, whole-object logging, headers and exceptions. Never prints the matched value, only file, line and rule. Use when auditing C# logging for personal data or secrets."
+metadata:
+  version: "1.0.0"
 ---
 
 # pii-in-logs-review (lite)
@@ -11,6 +13,14 @@ description: "Review C# logging code for personal data and secrets leaking into 
 - Code such as `_logger.LogInformation($"...{user}")`, Serilog `{@Request}`, logging of `Authorization`, request bodies or exceptions with data.
 
 Defensive use on your own code only.
+
+## When NOT to use
+
+- Logging code in languages other than C#: the rules target C#.
+- Secrets in infrastructure files: use iac-secrets-review.
+- A full privacy assessment: use dpia-privacy-by-design.
+- Already shipped logs in a log store: the review reads code; purge stored data with your logging platform.
+- Personal data in LLM traces: review span attributes with genai-otel-instrumentation.
 
 ## Agent flow
 
