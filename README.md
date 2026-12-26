@@ -4,11 +4,18 @@ Static reviewer for C# logging code. It finds personal data and secrets that lea
 
 ## Install
 
+The NuGet package is not published yet. Reference the library from a checkout:
+
 ```
-dotnet add package Trysac.PiiInLogsReview
+git clone https://github.com/Trysac/sk094-pii-in-logs-review.git
+dotnet add <your-project>.csproj reference sk094-pii-in-logs-review/src/Library.csproj
 ```
 
 The package targets net10.0 and has no dependencies outside the base class library. The `pii-log-review scan <path> [--format json|md]` logic is the public method `Cli.Run(args, stdout, stderr)`; the `cli/` console host passes its arguments and returns the exit code. From a checkout, run `dotnet run --project cli -- scan <path> [--format json|md]`; `dotnet publish cli -c Release` produces the `pii-log-review` executable. A lite skill that runs without building anything is in `skill/pii-in-logs-review/`.
+
+## Use it in an agent
+
+To use it in an agent, copy the folder `skill/pii-in-logs-review/` to where it looks for skills (Claude Code: `~/.claude/skills/`), start a new session and ask for the task ("Check whether we log personal data.") or call `/pii-in-logs-review`.
 
 ## Usage
 
